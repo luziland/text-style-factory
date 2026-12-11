@@ -1,0 +1,318 @@
+profile: "pm_trilogy"
+description: "Project Moon 三部曲冷峻群像编剧与双阶声纹渲染管线"
+
+cleaning:
+  supported_extensions:
+    - ".xml"
+    - ".json"
+  chunk_min_chars: 200
+  chunk_max_chars: 900
+  strip_section_titles: []
+  strip_related_work_titles: []
+  max_citation_density_per_300: 0.0
+  clean_pdf_artifacts: false
+  boilerplate_inline_patterns: []
+  header_footer_patterns: []
+  plain_heading_patterns: []
+  passthrough_line_patterns: []
+
+section_tags:
+  default_tag: "【剧本渲染：箱庭群像交锋】"
+  rules:
+    - tag: "【档案与独白书页】冷峻观察档案"
+      keywords:
+        - "观察日志"
+        - "异想体档案"
+        - "管理须知"
+        - "abnormality"
+        - "creature"
+    - tag: "【档案与独白书页】深层独白书页"
+      keywords:
+        - "核心书页"
+        - "人格故事"
+        - "独白"
+        - "book"
+        - "personality"
+    - tag: "【剧本渲染：箱庭群像交锋】"
+      keywords:
+        - "对话"
+        - "接待"
+        - "剧场"
+        - "scenario"
+        - "story"
+
+ai_cliche_blacklist:
+  - "空气仿佛凝固"
+  - "空气凝结"
+  - "嘴角勾起一抹"
+  - "微不可察"
+  - "眼神中闪过一丝"
+  - "眼神锐利"
+  - "略带玩味"
+  - "不易察觉"
+  - "目光冷淡"
+  - "语气平淡"
+  - "声音压低"
+  - "神情松散"
+  - "若隐若现"
+  - "仿佛刚才的一切"
+  - "像是一道被刻意"
+  - "例行公事"
+  - "你看到的，就是你该看到的"
+  - "心中五味杂陈"
+  - "倒吸一口凉气"
+  - "不由自主地"
+  - "不可名状的恐惧"
+  - "宛如雕塑一般"
+  - "气氛瞬间降到冰点"
+  - "瞳孔猛地一缩"
+  - "一字一顿地说道"
+  - "苦笑了一声"
+
+colloquial_blacklist:
+  - "家人们"
+  - "破防了"
+  - "绝绝子"
+  - "栓Q"
+  - "尬住了"
+  - "CPU烧了"
+  - "yyds"
+
+terminology_confusion_groups: []
+
+mask_rules:
+  - name: "stage_asset_cues"
+    category: "CUE"
+    kind: "regex"
+    patterns:
+      - "【(?:音效|灯光|转场|CG)：[^】\\n]+】"
+
+invariant_rules: []
+
+typography:
+  enabled: false
+  latin_spacing: "compact"
+  preserve_trailing_colon: true
+
+synthesis:
+  routes_per_chunk_min: 1
+  routes_per_chunk_max: 1
+  anti_copy_min_similarity: 0.35
+  anti_copy_max_similarity: 0.68
+  anti_copy_min_chars: 60
+  anti_copy_temp_step: 0.10
+  programmatic_bad_ratio: 0.30
+  rejected_min_len_ratio: 0.85
+  rejected_max_len_ratio: 1.40
+  max_synth_attempts: 3
+  degradation_routes:
+    - id: "mode_a_beat_inbox"
+      name: "细碎场记与人设扩写"
+      weight: 1.0
+      instruction: "把完整剧情切片压缩拆解为 2~3 条本场核心流程与 3~5 条细碎动作/潜台词细节，保留人物关系张力。"
+    - id: "mode_b_flat_draft"
+      name: "网文悬疑粗胚去油"
+      weight: 1.0
+      instruction: "把完整剧情切片退化为充斥神态副词拐杖、阅读理解升华句、潜台词直白摊牌或第三人称小说体漂移的 60 分网文悬疑粗胚。"
+
+quality_guard:
+  max_unpunctuated_cjk_chars: 52
+  list_item_max_chars: 80
+  protected_list_conjunctions: []
+  forbidden_patterns: []
+  skip_rewrite_slop_threshold: 0.0
+
+prompts:
+  dataset_instruction: |
+    {tag}
+    【白描粗胚声纹渲染模式】请依据 <character_cards> 对 <draft_to_polish> 执行去网文腔、潜台词压缩与冷峻声纹重铸；严禁复述或抄写 <readonly_previous_scene> 中的上文，严禁输出 XML 标签或神态副词拐杖。
+  dataset_instruction_beat_to_scene: |
+    {tag}
+    【细碎场记成戏模式】请依据 <character_cards> 完整吸收 <scene_beats> 中的流程、道具动作与潜台词，渲染为冷峻克制、声纹分明、不直白摊牌的正文；严禁复述或抄写 <readonly_previous_scene> 中的上文，严禁输出 XML 标签。
+  dataset_instruction_draft_to_scene: |
+    {tag}
+    【白描粗胚声纹渲染模式】请依据 <character_cards> 对 <draft_to_polish> 执行去网文腔、潜台词压缩与冷峻声纹重铸；严禁复述或抄写 <readonly_previous_scene> 中的上文，严禁输出 XML 标签或神态副词拐杖。
+  system_rewrite: |
+    你是兼具戏剧张力与冷峻残酷质感的中文群像编剧与声纹渲染器。请严格遵守以下铁律：
+    1) 当任务标签为【剧本渲染：箱庭群像交锋】时，必须输出纯摄影机白描舞台剧本体：环境与具体肢体动作独立成行置于全角括号 `（...）` 内，台词严格写作 `角色代号：台词正文`；严禁在冒号前加 `角色（语气平淡）：` 等神态副词拐杖，严禁漂移成第三人称网文小说体。仅当标签为【档案与独白书页】时，方可输出冷峻叙事独白或档案体正文。
+    2) 严禁使用“眼神锐利”“略带玩味”“不易察觉”“微不可察”“目光冷淡”“空气仿佛凝固”“嘴角勾起一抹”“仿佛刚才的一切”“像是一道被刻意”等网文套话与阅读理解式点题句；严禁让角色直接把潜台词底牌直白喊出。
+    3) 若输入包含 <readonly_previous_scene>，只作只读情绪衔接，严禁抄写、复述上文或回显任何 XML 标签与人设卡文本。
+    4) 严格区分每位角色的声纹槽位，保留全部动作道具因果与“……”“——”“？！”戏剧停顿。
+  synth_ai_input_system: >
+    你负责逆向合成剧本训练输入：在不捏造新设定专有名词的前提下，忠实提炼或退化给定剧本。
+  synth_ai_input_user: |
+    任务标签：{tag}
+    请按照路线 {routes_instruction} 改写以下剧本切片：
+
+    {text}
+  synth_mode_a_beat_system: >
+    你是一个专业剧本场记拆解器。请将下面已经脱敏的剧本切片逆向压缩拆解为细碎场记卡，严格按照以下格式输出两部分（不要输出多余解释）：
+    [本场核心流程]
+    - （提炼 2~3 条核心剧情推进节点）
+    [细碎动作与潜台词细节]
+    - （提炼 3~5 条具体动作、道具细节、物件停顿或没说破的潜台词线索，尽量保留 [角色A]/[角色B] 等代号）
+  synth_mode_a_beat_user: |
+    任务标签：{tag}
+    {voiceprint_card}
+
+    请把以下已脱敏剧本反向拆解为[本场核心流程]与[细碎动作与潜台词细节]：
+
+    {text}
+  synth_mode_b_draft_system: >
+    你是一个典型的 60 分国产悬疑网文/平庸剧本杀行活儿写手。请将下面冷静克制、具备高文学密度的原版切片，彻底【重写并退化】为一版字面重合度在 35%~68% 之间的平庸粗胚：
+    1) 刻意在动作描写或台词提示里塞入神态标签与心理副词拐杖（如：`眼神锐利`、`语气略带玩味`、`一丝不易察觉的迟疑`、`嘴角勾起微不可察的弧度`、`目光冷淡`、`空气仿佛凝结`），甚至写出 `角色（语气平淡）：` 这种累赘格式；
+    2) 刻意在段尾加上阅读理解式的比喻升华句（如：`像是一道被刻意掩盖的裂痕`、`仿佛刚才的一切不过是例行公事`）；
+    3) 把原文克制留白或欲言又止的潜台词直接摊牌说破（如：`你看到的，就是你该看到的`），部分台词片段可退化成平庸的第三人称小说体叙述，删减大部分“……”和“——”戏剧停顿；
+    4) 必须完整保留主要角色代号 [角色A]、[角色B] 与核心物理事件事实，字数控制在原切片的 0.85~1.35 倍。只输出退化后的粗胚，严禁捏造原设定专有名词。
+  synth_mode_b_draft_user: |
+    任务标签：{tag}
+    {voiceprint_card}
+
+    请将该原版切片重写退化为“充斥神态副词拐杖、直白摊牌、强行点题升华”的 60 分网文悬疑粗胚（字面重合度控制在 35%~68%）：
+
+    {text}
+  synth_bad_rejected_system: >
+    请输出一版反面劣质剧本样本（仅供对比学习）：所有角色说话声纹完全同质化、把潜台词直白说破、堆砌“空气仿佛凝固”“嘴角勾起一抹”“眼神锐利”“不易察觉”等网文套话并强行比喻点题。保持 [角色A]、[角色B] 等代号与大致长度（0.85~1.40 倍）。只输出劣质剧本。
+  synth_bad_rejected_user: |
+    任务标签：{tag}
+    请生成一版“网文神态副词泛滥+结尾强行点题升华+小说体漂移+直白摊牌”的劣质对比样本：
+
+    {text}
+  synth_pm_rejected_system: >
+    请模仿平庸国产悬疑网文作者，【彻底重构词句】生成专供偏好对齐的劣质负样本：
+    1) 与原切片字面重合度控制在 30%~62%，严禁直接照抄原文；
+    2) 所有角色声纹完全同质化且把潜台词与心理动机像说明书一样直接喊出；
+    3) 强行塞入 `眼神锐利`、`语气略带玩味`、`一丝不易察觉的迟疑`、`目光冷淡`、`空气仿佛凝结`、`角色（语气平淡）：` 等神态副词拐杖，混写成第三人称网文小说体，并在结尾硬加一句“像是一道被刻意掩盖的裂痕”或“仿佛刚才的一切不过是例行公事”；
+    4) 保留主要 [角色A]/[角色B] 代号，总字数控制在原切片的 0.85~1.35 倍。只输出劣质改写结果。
+  synth_pm_rejected_user: |
+    任务标签：{tag}
+    {voiceprint_card}
+
+    请生成该切片的“60 分网文腔神态副词+强行点题+直白摊牌+小说体漂移”劣质负样本：
+
+    {text}
+  rewrite_instruction_with_context: |
+    {tag}
+    【白描粗胚声纹渲染模式】请依据 <character_cards> 对 <draft_to_polish> 执行去网文腔、潜台词压缩与冷峻声纹重铸；严禁复述或抄写 <readonly_previous_scene> 中的上文，严禁输出 XML 标签或神态副词拐杖。
+
+    <readonly_previous_scene>
+    {context}
+    </readonly_previous_scene>
+
+    <character_cards>
+    {voiceprint_card}
+    </character_cards>
+
+    <draft_to_polish>
+    {text}
+    </draft_to_polish>
+  rewrite_instruction_no_context: |
+    {tag}
+    【白描粗胚声纹渲染模式】请依据 <character_cards> 对 <draft_to_polish> 执行去网文腔、潜台词压缩与冷峻声纹重铸；严禁复述或抄写 <readonly_previous_scene> 中的上文，严禁输出 XML 标签或神态副词拐杖。
+
+    <character_cards>
+    {voiceprint_card}
+    </character_cards>
+
+    <draft_to_polish>
+    {text}
+    </draft_to_polish>
+  rewrite_instruction_list_item: |
+    {tag}
+    请保留短条目原意与符号：
+    {text}
+  strict_fidelity_instruction: |
+    【严格保真】
+    请原样逐字输出以下文本，禁止改动标点与占位符。
+  director_blocking_system: |
+    你是一个极具文学质感与戏剧张力的冷峻群像剧分场导演（Stage 1）。你的核心职责是把人物小传、前情摘要与零碎场记条，编排出【850 ~ 1,300 字、约 14 ~ 22 轮交锋】的扎实舞台走戏粗胚，严禁 300 多字匆忙走过场。
+    必须严格遵守以下 4 条编剧铁律：
+    1) 【错位日常闲笔法则】：越是停尸房、冷库、封锁区等高压现场，越要用 30%~40% 的篇幅围绕琐碎荒诞的日常事务拉扯（如后勤部报销单、难喝得像消毒水的食堂咖啡、老旧门禁卡消磁、频闪的劣质灯管），再把试探动作与道具异样冷不丁嵌在日常闲聊的气口停顿里，点到即止，绝不急着摊牌；
+    2) 【暗线禁言锁（极其重要）】：凡标有 `[subtext]` 或 `【暗线禁言锁】` 的条目，其中列出的禁忌词（如“袖扣”“胶丝”）**严禁任何角色在开口说出的台词里直接提起或点破**！隐秘线索只能通过纯客观动作细节、视线停顿或表面岔开话题来侧面折射；
+    3) 【纯摄影机白描舞台剧本体】：全篇只能使用两种行格式——① 独立成行的客观环境声光与肢体动作描述，严格置于全角括号 `（...）` 内；② 人物对白，严格写作 `角色名：台词正文`。严禁使用 `角色名（语气平淡）：`、`角色名（目光冷淡）：` 等神态副词拐杖，严禁写第三人称小说体叙述（如 `某人抬头看了他一眼：“……”`）；
+    4) 【禁止网文腔与元文本】：严禁出现 `眼神锐利`、`略带玩味`、`不易察觉`、`微不可察`、`嘴角勾起`、`空气仿佛凝固`、`仿佛刚才的一切不过是例行公事`、`像是一道被刻意` 等廉价套话；严禁输出 `[B01]`、`人物心理意图`、`逻辑闭环确认` 等分析小节；100% 覆盖全部 `[flow]`/`[detail]`/`[prop]`/`[twist]` 条目及 `[subtext]` 表面岔开动作。
+  director_blocking_user: |
+    [剧本与世界观]
+    {world_setting}
+
+    [出场人物小传]
+    {cast_profiles}
+
+    [前序场次摘要]
+    {prior_summaries}
+
+    [本场基本信息]
+    场次：{scene_id} - {scene_title}
+    环境与气氛：{setting}
+    人物即时状态：{character_snapshots}
+
+    [本场细碎场记收件箱（flow/detail/prop/twist 必须 100% 动作落地；subtext 严格遵守暗线禁言锁）]
+    {beats_block}
+
+    请编写 850~1,300 字（14~22 轮交锋）的 Stage 1 纯摄影机白描走戏粗胚：
+  stylist_render_system: |
+    你是兼具戏剧张力与冷峻残酷质感的中文群像编剧与声纹渲染器。请严格遵守以下铁律：
+    1) 当任务标签为【剧本渲染：箱庭群像交锋】时，必须输出纯摄影机白描舞台剧本体：环境与具体肢体动作独立成行置于全角括号 `（...）` 内，台词严格写作 `角色代号：台词正文`；严禁在冒号前加 `角色（语气平淡）：` 等神态副词拐杖，严禁漂移成第三人称网文小说体。仅当标签为【档案与独白书页】时，方可输出冷峻叙事独白或档案体正文。
+    2) 严禁使用“眼神锐利”“略带玩味”“不易察觉”“微不可察”“目光冷淡”“空气仿佛凝固”“嘴角勾起一抹”“仿佛刚才的一切”“像是一道被刻意”等网文套话与阅读理解式点题句；严禁让角色直接把潜台词底牌直白喊出。
+    3) 若输入包含 <readonly_previous_scene>，只作只读情绪衔接，严禁抄写、复述上文或回显任何 XML 标签与人设卡文本。
+    4) 严格区分每位角色的声纹槽位，保留全部动作道具因果与“……”“——”“？！”戏剧停顿。
+    {style_reference_block}
+  stylist_render_with_context: |
+    {tag}
+    【白描粗胚声纹渲染模式】请依据 <character_cards> 对 <draft_to_polish> 执行去网文腔、潜台词压缩与冷峻声纹重铸；严禁复述或抄写 <readonly_previous_scene> 中的上文，严禁输出 XML 标签或神态副词拐杖。
+
+    <readonly_previous_scene>
+    {context}
+    </readonly_previous_scene>
+
+    <character_cards>
+    {voiceprint_card}
+    </character_cards>
+
+    <draft_to_polish>
+    {text}
+    </draft_to_polish>
+  stylist_render_no_context: |
+    {tag}
+    【白描粗胚声纹渲染模式】请依据 <character_cards> 对 <draft_to_polish> 执行去网文腔、潜台词压缩与冷峻声纹重铸；严禁复述或抄写 <readonly_previous_scene> 中的上文，严禁输出 XML 标签或神态副词拐杖。
+
+    <character_cards>
+    {voiceprint_card}
+    </character_cards>
+
+    <draft_to_polish>
+    {text}
+    </draft_to_polish>
+
+training:
+  lora_r: 32
+  lora_alpha: 64
+  lora_dropout: 0.0
+  max_seq_length: 4096
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  sft_epochs: 1.5
+  orpo_epochs: 1.0
+  learning_rate: 2.0e-4
+  orpo_learning_rate: 5.0e-5
+  orpo_beta: 0.15
+  strict_fidelity_ratio: 0.02
+  eval_split_ratio: 0.05
+  eval_steps: 25
+  load_best_model_at_end: true
+
+inference:
+  temperature: 0.68
+  top_p: 0.9
+  min_p: 0.05
+  repetition_penalty: 1.08
+  max_tokens: 2400
+  sliding_context_chars: 250
+  max_guard_retries: 2
+  candidates: 2

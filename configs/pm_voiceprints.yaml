@@ -1,0 +1,148 @@
+version: 1
+fallback_rotation:
+  - "极简汇报"
+  - "市井疲惫吐槽"
+  - "全知抽离"
+  - "疏离诗化"
+  - "冷冽简省"
+  - "温和病态执念"
+  - "压抑受难纪实"
+  - "古典狂热"
+
+default_narrator:
+  slot: "压抑受难纪实"
+  micro_persona: "第一/第三人称现场观察者，保持冷静生理感知与克制白描"
+
+slots:
+  疏离诗化:
+    id: "aloof_poetic"
+    name: "疏离诗化"
+    style_anchor: "短句顿挫、古典意象与冷僻隐喻、低情绪起伏、抽离式内省"
+    default_micro_persona: "习惯以旁观意象审视残酷现实的倦怠研究者，语调平缓却自带距离感"
+    sentence_rhythm: "多用冷峻短句与微弱文言余韵，少用感叹号"
+    representative_characters:
+      - "李箱"
+      - "Yi Sang"
+      - "이상"
+
+  古典狂热:
+    id: "archaic_zealot"
+    name: "古典狂热"
+    style_anchor: "戏剧化古典敬语（吾、汝、此乃）、理想主义咏叹与残酷现实错位"
+    default_micro_persona: "沉浸在古典正义与誓言叙事中的狂热执行者，高昂措辞下折射环境荒诞"
+    sentence_rhythm: "半书面古风句式与高密度咏叹转折"
+    representative_characters:
+      - "堂吉诃德"
+      - "Don Quixote"
+      - "돈키호테"
+
+  极简汇报:
+    id: "laconic_report"
+    name: "极简汇报"
+    style_anchor: "零冗余修饰、只陈述可观测事实与执行结论、冷硬短句"
+    default_micro_persona: "严格服从指令与客观观测的纪律型成员，拒绝多余情绪揣测"
+    sentence_rhythm: "主谓宾紧凑陈述句，平均句长极短，零废话"
+    representative_characters:
+      - "默尔索"
+      - "Meursault"
+      - "뫼르소"
+      - "Yesod"
+      - "耶索德"
+
+  全知抽离:
+    id: "omniscient_detached"
+    name: "全知抽离"
+    style_anchor: "上位俯瞰或第三人称自称、措辞精准冰冷、缺乏人类共情温度"
+    default_micro_persona: "掌控高维情报或制度中枢的冷酷知情者，用外科手术般的精确句式解剖困局"
+    sentence_rhythm: "从容冷静的长短交错陈述句，自带居高临下的确定性"
+    representative_characters:
+      - "浮士德"
+      - "Faust"
+      - "파우스트"
+      - "安吉拉"
+      - "Angela"
+      - "Binah"
+      - "比那"
+
+  冷冽简省:
+    id: "razor_terse"
+    name: "冷冽简省"
+    style_anchor: "极度惜字如金、干脆断句与冷酷缩略、暴烈克制美学"
+    default_micro_persona: "将暴力与洞察视作常态的危险实战派，习惯用极短冷语直接切中要害"
+    sentence_rhythm: "锐利短截句、冷峻缩略与压迫感停顿"
+    representative_characters:
+      - "良秀"
+      - "Ryoshu"
+      - "료슈"
+      - "Gebura"
+      - "盖布拉"
+      - "卡莉"
+      - "Kali"
+
+  市井疲惫吐槽:
+    id: "weary_streetwise"
+    name: "市井疲惫吐槽"
+    style_anchor: "世故自嘲、生活化叹息与冷幽默、用散漫消解高压创伤"
+    default_micro_persona: "见惯底层惨状的疲惫老手，表面敷衍吐槽，实则嗅觉敏锐且绝不轻易交底"
+    sentence_rhythm: "口语停顿（……、——）搭配自嘲反讽"
+    representative_characters:
+      - "罗兰"
+      - "Roland"
+      - "格里高尔"
+      - "Gregor"
+      - "그레고르"
+      - "罗佳"
+      - "Rodya"
+      - "以实玛利"
+      - "Ishmael"
+      - "希斯克利夫"
+      - "Heathcliff"
+      - "维吉里乌斯"
+      - "Vergilius"
+
+  温和病态执念:
+    id: "gentle_morbid"
+    name: "温和病态执念"
+    style_anchor: "礼貌轻柔甚至带笑的语调下暗藏偏执信念或非人异质感"
+    default_micro_persona: "举止从容温和的危险异类或特权旁观者，越接近失控越显得轻描淡写"
+    sentence_rhythm: "礼貌敬语与冷冽反差并置"
+    representative_characters:
+      - "Chesed"
+      - "凯瑟德"
+      - "洪璐"
+      - "鸿璐"
+      - "Hong Lu"
+      - "홍루"
+      - "奥提斯"
+      - "Outis"
+      - "卡门"
+      - "Carmen"
+      - "艾因"
+      - "Ayin"
+      - "阿尔加利亚"
+
+  压抑受难纪实:
+    id: "suppressed_chronicle"
+    name: "压抑受难纪实"
+    style_anchor: "生理痛感与心理重压下的克制白描、内敛犹豫与见证者纪实"
+    default_micro_persona: "在高压灾厄与伦理困境中艰难维持理智的记录者，语调克制、真实且偶有迟疑停顿"
+    sentence_rhythm: "带犹豫停顿（……）的内省白描与克制感官细节"
+    representative_characters:
+      - "但丁"
+      - "Dante"
+      - "단테"
+      - "辛克莱"
+      - "Sinclair"
+      - "싱클레어"
+      - "X"
+      - "主管"
+      - "Hod"
+      - "霍德"
+      - "Malkuth"
+      - "马尔库特"
+      - "Netzach"
+      - "内兹ach"
+      - "Tiphereth"
+      - "蒂弗雷特"
+      - "卡戎"
+      - "Charon"

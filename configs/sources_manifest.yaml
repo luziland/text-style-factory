@@ -1,0 +1,78 @@
+profiles:
+  academic:
+    target_total_chunks: 1400
+    temperature_exponent: 0.5
+    chunk_min_chars: 250
+    chunk_max_chars: 700
+    max_pub_year: 2022
+    sources:
+      - id: "aas_control_theory"
+        domain_ratio: 0.30
+        subdomain_tag: "【学术改写：理论建模与算法】"
+        max_chunks: 450
+        max_year: 2022
+        raw_subdir: "academic"
+        journals:
+          - "自动化学报"
+        cleaning_overrides:
+          strip_related_work: true
+          clean_pdf_artifacts: true
+          max_citation_density_per_300: 5.0
+
+      - id: "physics_exp_oa"
+        domain_ratio: 0.40
+        subdomain_tag: "【学术改写：实验原理与误差分析】"
+        max_chunks: 600
+        max_year: 2022
+        raw_subdir: "academic/physics_exp"
+        journals:
+          - "中国光学"
+          - "雷达学报"
+          - "电子与信息学报"
+        cleaning_overrides:
+          strip_related_work: true
+          clean_pdf_artifacts: true
+          max_citation_density_per_300: 3.0
+          exclude_heading_keywords:
+            - "引言"
+            - "概述"
+            - "研究现状"
+            - "相关工作"
+            - "综述"
+            - "研究进展"
+            - "绪论"
+          focus_sections:
+            - "实验原理"
+            - "测量方法"
+            - "系统误差"
+            - "标定"
+            - "不确定度"
+
+      - id: "hardware_instruments_oa"
+        domain_ratio: 0.30
+        subdomain_tag: "【学术改写：硬件电路与装置实操】"
+        max_chunks: 450
+        max_year: 2022
+        raw_subdir: "academic/hardware_inst"
+        journals:
+          - "电子与信息学报"
+          - "中国光学"
+          - "雷达学报"
+        cleaning_overrides:
+          strip_related_work: true
+          clean_pdf_artifacts: true
+          max_citation_density_per_300: 3.0
+          exclude_heading_keywords:
+            - "引言"
+            - "概述"
+            - "研究现状"
+            - "相关工作"
+            - "综述"
+            - "研究进展"
+            - "绪论"
+          focus_sections:
+            - "实验平台"
+            - "硬件电路"
+            - "传感器标定"
+            - "测量装置"
+            - "样机"

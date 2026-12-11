@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寒鸦停尸间 · S01 地下三层停尸间对峙 — 双栏高亮对比验收</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; margin: 24px; background: #f8fafc; color: #0f172a; line-height: 1.7; }
+    .header { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+    .header h1 { margin: 0 0 8px 0; font-size: 20px; }
+    .meta { color: #475569; font-size: 13px; margin-bottom: 12px; }
+    .kpis { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .kpi { background: #f1f5f9; border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+    .kpi b { font-size: 16px; display: block; color: #0f172a; }
+    .integrity-bar { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 10px 14px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge-ok { background: #d1fae5; color: #065f46; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+    .toolbar { margin: 14px 0; display: flex; gap: 10px; }
+    .btn { border: 1px solid #cbd5e1; background: #ffffff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .diff-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
+    .card-head { background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 8px 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; }
+    .blk-id { font-weight: 700; color: #1e293b; }
+    .pill { background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; }
+    .pill-list { background: #fef3c7; color: #92400e; }
+    .pill-fb { background: #f1f5f9; color: #475569; }
+    .slop-meta { margin-left: auto; color: #475569; }
+    .note { padding: 6px 14px; background: #fffbeb; color: #92400e; font-size: 12px; border-bottom: 1px solid #fef3c7; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; }
+    .col { padding: 12px 14px; font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+    .col-orig { border-right: 1px solid #e2e8f0; background: #fffefe; }
+    .col-title { font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; margin-bottom: 6px; }
+    del.diff-del { background: #fee2e2; color: #991b1b; text-decoration: line-through; padding: 0 2px; border-radius: 3px; }
+    ins.diff-ins { background: #dcfce7; color: #166534; text-decoration: none; padding: 0 2px; border-radius: 3px; }
+    @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } .col-orig { border-right: none; border-bottom: 1px solid #e2e8f0; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>寒鸦停尸间 · S01 地下三层停尸间对峙</h1>
+    <div class="meta">Profile: <code>pm_trilogy</code> | Model: <code>temp=0.68, min_p=0.05, rep=1.08</code></div>
+    <div class="kpis">
+      <div class="kpi">总段落数<b>1</b></div>
+      <div class="kpi">实际改写<b>0</b></div>
+      <div class="kpi">保真回退<b>0</b></div>
+      <div class="kpi">平均 AI/口语度<b>0.000 → 0.000</b></div>
+    </div>
+    <div class="integrity-bar"><strong>结构完整性校验：</strong><span class="badge badge-ok">细节覆盖: 4/4</span><span class="badge badge-ok">声纹挂载角色数: 2</span><span class="badge badge-ok">滑窗上文长度: 0</span><span class="badge badge-ok">剧本停顿保护: ……/——/？！ 完整保留</span></div>
+  </div>
+  <div class="toolbar">
+    <button class="btn active" onclick="filterCards('all', this)">显示全部 (1)</button>
+    <button class="btn" onclick="filterCards('changed', this)">仅看改动段落 (0)</button>
+  </div>
+  <div id="cards">
+    
+            <div class="diff-card row-unchanged" data-changed="0">
+              <div class="card-head">
+                <span class="blk-id">段落 #1</span>
+                <span class="pill">【剧本渲染：箱庭群像交锋】</span>
+                
+                <span class="slop-meta">AI/口语度: 0.000 → 0.000 (+0.000) | 候选通过 1/1</span>
+              </div>
+              
+              <div class="cols">
+                <div class="col col-orig"><div class="col-title">原稿 (归一化基准)</div><div class="col-body">（冷光灯闪烁不稳，福尔马林气味在空气中凝结。林默推门而入，皮鞋在水泥地上发出轻微回响。他手中握着一叠泛黄的尸检报告，袖口沾着些许暗红痕迹，神情松散但眼神锐利。）
+林默（将报告举至苏昼面前，停顿两秒）：你看看这个……嗯，昨晚的记录，我得核对一下。
+（他低头假装调整打火机，手指按动三次，火苗未燃起。）
+林默（抬头，语气平淡）：这咖啡……今天怎么又苦成这样？
+苏昼（正在翻阅文件夹，头也不抬）：你上次说食堂换了供应商。
+（冷光灯突然熄灭半秒，随即恢复。苏昼迅速合上文件夹，将编号页藏在封面之下。）
+林默（目光扫过苏昼的动作，语气略带玩味）：嗯……昨晚的尸检报告，是不是少了一页？
+苏昼（放下文件夹，直视林默）：你看到的，就是你该看到的。
+林默（慢悠悠地将打火机放回口袋，声音压低）：我只问一句——那具尸体的袖扣，是哪一家的？</div></div>
+                <div class="col col-new"><div class="col-title">润色输出</div><div class="col-body">（冷光灯闪烁不稳，福尔马林气味在空气中凝结。林默推门而入，皮鞋在水泥地上发出轻微回响。他手中握着一叠泛黄的尸检报告，袖口沾着些许暗红痕迹，神情松散但眼神锐利。）
+林默（将报告举至苏昼面前，停顿两秒）：你看看这个……嗯，昨晚的记录，我得核对一下。
+（他低头假装调整打火机，手指按动三次，火苗未燃起。）
+林默（抬头，语气平淡）：这咖啡……今天怎么又苦成这样？
+苏昼（正在翻阅文件夹，头也不抬）：你上次说食堂换了供应商。
+（冷光灯突然熄灭半秒，随即恢复。苏昼迅速合上文件夹，将编号页藏在封面之下。）
+林默（目光扫过苏昼的动作，语气略带玩味）：嗯……昨晚的尸检报告，是不是少了一页？
+苏昼（放下文件夹，直视林默）：你看到的，就是你该看到的。
+林默（慢悠悠地将打火机放回口袋，声音压低）：我只问一句——那具尸体的袖扣，是哪一家的？</div></div>
+              </div>
+            </div>
+            
+  </div>
+  <script>
+    function filterCards(mode, btn) {
+      document.querySelectorAll('.toolbar .btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.diff-card').forEach(card => {
+        card.style.display = (mode === 'all' || card.dataset.changed === '1') ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

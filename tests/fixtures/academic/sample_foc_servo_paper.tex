@@ -1,0 +1,59 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,graphicx}
+\title{永磁同步电机高速矢量控制与滑模观测器设计}
+\author{测试作者}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\pagestyle{fancy}
+\fancyhead[C]{第1页 / 共8页}
+
+\section{引言与研究背景}
+% 待补充：此处为内部审稿注释，清洗时必须剥离，但下方百分号 98.76\% 必须保留
+在高速永磁同步电机（PMSM）伺服驱动系统中，转子位置与电角速度的高精度获取是实现磁场定向控制（FOC）闭环稳定的前置条件。传统机械式光电编码器在高温、强振动与高粉尘工况下易发生零点漂移与信号丢帧，且额外轴向安装尺寸会压缩机械臂关节内部走线空间 \cite{zhang2023pmsm,li2024sensorless}。近年来，基于反电动势观测的无位置传感器控制方案在工业关节模组中得到广泛部署，其中滑模观测器（SMO）对电机参数摄动与母线电压波动具有较强的鲁棒性。然而，当电机运行基频跨越 $f_e \in [120, 850]\,\mathrm{Hz}$ 时，传统符号函数 $\mathrm{sgn}(\cdot)$ 引入的高频抖振会沿电流环前向耦合，致使稳态转矩脉动攀升至额定转矩的 $98.76\%$ 可靠阈值之外，亟需在观测器结构与滤波相位补偿层面给出解析修正方案。
+
+\section{系统建模与滑模观测器算法原理}
+在两相静止 $\alpha\text{-}\beta$ 坐标系下，表贴式永磁同步电机的定子电压状态方程可写为包含反电动势扰动项的矩阵形式，如式 \eqref{eq:pmsm_state} 所示。为消除传统低通滤波器引起的观测相位滞后，本文引入自适应锁相环（PLL）提取扩展反电动势矢量，其闭环特征根配置满足阻尼比 $\zeta = 0.707$ 与自然频率 $\omega_n = 2\pi \times 180\,\mathrm{rad/s}$。
+\begin{equation}
+\label{eq:pmsm_state}
+\frac{\mathrm{d}}{\mathrm{d}t}
+\begin{bmatrix}
+i_\alpha \\
+i_\beta
+\end{bmatrix}
+=
+\begin{bmatrix}
+-\frac{R_s}{L_s} & 0 \\
+0 & -\frac{R_s}{L_s}
+\end{bmatrix}
+\begin{bmatrix}
+i_\alpha \\
+i_\beta
+\end{bmatrix}
++ \frac{1}{L_s}
+\begin{bmatrix}
+u_\alpha - e_\alpha \\
+u_\beta - e_\beta
+\end{bmatrix}
+\end{equation}
+其中定子电阻标称值 $R_s = 0.42\,\Omega$，交直轴同步电感 $L_s = 1.85\,\mathrm{mH}$。将离散化双曲正切函数替代阶跃开关项后，电流观测误差在有限时间 $t_r < 2.50\,\mathrm{ms}$ 内收敛至滑模面邻域。
+
+\section{实验现象与误差归因分析}
+第 3 页 / 共 8 页
+在 48 V 直流母线驱动平台上开展了阶跃加载与高速扫频测试，PWM 开关频率锁定为 20.0 kHz，FPGA 电流采样带宽实测为 12.50 MHz，空载与额定负载下的母线电流追踪波形如图 \ref{fig:foc_wave} 所示。实测结果表明，启用自适应相位补偿后，转速阶跃超调量由 14.20\% 压降至 3.14 ± 0.02 ms 调节时间内的 4.85\%，高频谐波幅值衰减达到 -3.0 dB，关节末端重复定位误差收敛至 0.005 mm。进一步误差拆解显示，低速区（$< 60\,\mathrm{rpm}$）残余角度偏差主要源于逆变器死区时间 $T_d = 1.20\,\mu\mathrm{s}$ 导致的相电压畸变及相电流零点钳位效应。
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/foc_wave_comparison.png}
+\caption{不同观测器结构下的转速阶跃响应与相电流谐波对比}
+\label{fig:foc_wave}
+\end{figure}
+
+\section*{致谢}
+感谢实验室各位同学在台架联调期间的协助，以及基金项目 XYZ-2025 的算力支持。
+
+\begin{thebibliography}{9}
+\bibitem{zhang2023pmsm} Zhang W, et al. High-speed PMSM sensorless control review. IEEE TIE, 2023.
+\bibitem{li2024sensorless} Li H, et al. Adaptive sliding mode observer for robotic actuators. Mechatronics, 2024.
+\end{thebibliography}
+\end{document}

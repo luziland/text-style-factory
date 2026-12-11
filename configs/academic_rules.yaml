@@ -1,0 +1,794 @@
+profile: "academic"
+description: "学术论文与工科实验报告流水线 v3（三态外科切除造数、动态多风格 GPT 注水池、抗偷懒同义替换 ORPO、国标排版与裸 LaTeX 全防护）"
+
+cleaning:
+  supported_extensions:
+    - ".md"
+    - ".tex"
+    - ".docx"
+    - ".pptx"
+  chunk_min_chars: 250
+  chunk_max_chars: 700
+  strip_section_titles:
+    - "^(?:目录|table\\s+of\\s+contents|contents)$"
+    - "^(?:致谢|鸣谢|acknowledg(?:e)?ments?)$"
+    - "^(?:参考文献|references|bibliography)$"
+  strip_related_work_titles:
+    - "^(?:相关工作|文献综述|国内外研究现状|研究现状|研究进展|related\\s+work|literature\\s+review)$"
+  max_citation_density_per_300: 6.0
+  clean_pdf_artifacts: true
+  boilerplate_inline_patterns:
+    - "[（(]\\s*彩图见(?:期刊)?(?:电子版|网络版)\\s*[）)]"
+    - "[，,、\\s]*彩图见(?:期刊)?(?:电子版|网络版)"
+  header_footer_patterns:
+    - "^\\s*第\\s*\\d+\\s*页(?:\\s*/\\s*共\\s*\\d+\\s*页)?\\s*$"
+    - "^\\s*page\\s+\\d+(?:\\s+of\\s+\\d+)?\\s*$"
+    - "^\\s*[-—–]{2,}\\s*\\d+\\s*[-—–]{2,}\\s*$"
+  plain_heading_patterns:
+    - "^\\s*\\d+(?:\\.\\d+)+\\s+\\S.*$"
+    - "^\\s*\\d+\\s{2,}\\S.*$"
+    - "^\\s*[（(][一二三四五六七八九十]+[）)]\\s*\\S.*$"
+    - "^\\s*(?:实验目的|实验原理[^。；：]*|实验器材[^。；：]*|实验装置[^。；：]*|实验操作[^。；：]*|原始数据[^。；：]*|思考题[^。；：]*)\\s*$"
+  passthrough_line_patterns:
+    - "^\\s*(?:本科实验报告|实验[：:].+|.{2,20}大学)\\s*$"
+    - "^\\s*(?:图|表|Fig\\.?|Figure|Table)\\s*\\d+\\b.*$"
+    - "^\\s*\\|.*\\|\\s*$"
+    - "^\\s*<img[^>]*>\\s*$"
+    - "^\\s*\\d+\\.\\s*(?:[^。；：]+[？?]|总结你知道的.+)\\s*$"
+
+section_tags:
+  default_tag: "【学术改写：理论建模与算法】"
+  rules:
+    - tag: "【学术改写：硬件电路与装置实操】"
+      keywords:
+        - "硬件"
+        - "电路"
+        - "装置"
+        - "器材"
+        - "电源"
+        - "调压"
+        - "整流"
+        - "传感器"
+        - "接线"
+        - "搭建"
+        - "实操"
+        - "操作步骤"
+        - "平台搭建"
+        - "仪器"
+        - "示波器"
+        - "稳压"
+        - "自锁扣"
+        - "系统设计"
+        - "样机"
+        - "测试平台"
+        - "实验平台"
+        - "实验系统"
+        - "测量系统"
+        - "光学系统"
+        - "光路"
+        - "探测器"
+        - "发射机"
+        - "接收机"
+        - "天线"
+        - "芯片"
+        - "放大器"
+        - "滤波器"
+        - "adc"
+        - "fpga"
+        - "驱动电路"
+        - "结构设计"
+        - "hardware"
+        - "circuit"
+        - "apparatus"
+        - "setup"
+        - "sensor"
+    - tag: "【学术改写：实验原理与误差分析】"
+      keywords:
+        - "实验目的"
+        - "实验原理"
+        - "实验现象"
+        - "实验结果"
+        - "实验"
+        - "测量"
+        - "测速"
+        - "频闪"
+        - "校验"
+        - "校准"
+        - "回归"
+        - "测试"
+        - "误差"
+        - "不确定度"
+        - "现象"
+        - "归因"
+        - "消融"
+        - "结果"
+        - "讨论"
+        - "评估"
+        - "实测"
+        - "性能分析"
+        - "对比分析"
+        - "思考题"
+        - "experiment"
+        - "evaluation"
+        - "result"
+        - "error"
+        - "uncertainty"
+        - "ablation"
+        - "discussion"
+        - "benchmark"
+        - "validation"
+    - tag: "【学术改写：理论建模与算法】"
+      keywords:
+        - "引言"
+        - "背景"
+        - "绪论"
+        - "概述"
+        - "摘要"
+        - "原理"
+        - "系统"
+        - "算法"
+        - "方法"
+        - "模型"
+        - "架构"
+        - "设计"
+        - "推导"
+        - "建模"
+        - "控制器"
+        - "观测器"
+        - "理论"
+        - "introduction"
+        - "background"
+        - "abstract"
+        - "system"
+        - "algorithm"
+        - "method"
+        - "methodology"
+        - "architecture"
+        - "model"
+        - "formulation"
+        - "design"
+        - "controller"
+        - "principle"
+
+ai_cliche_blacklist:
+  - "不仅"
+  - "而且"
+  - "与此同时"
+  - "值得注意的是"
+  - "总而言之"
+  - "综上所述"
+  - "不难发现"
+  - "显而易见"
+  - "具有重要意义"
+  - "赋能"
+  - "抓手"
+  - "闭环"
+  - "扮演着至关重要的角色"
+  - "具有举足轻重的地位"
+  - "为……提供了新的思路"
+  - "毋庸置疑"
+  - "换言之"
+  - "从本质上来看"
+  - "双刃剑"
+  - "黄金法则"
+  - "重要标尺"
+  - "里程碑"
+  - "奠定了坚实的基石"
+  - "坚实基石"
+  - "筑牢可靠的质量防线"
+  - "质量防线"
+  - "事半功倍"
+  - "无缝衔接"
+  - "和谐与对称之美"
+  - "发展长河"
+  - "飞速发展"
+  - "科学研究与工程实践"
+  - "科学探究精神"
+  - "不可或缺的关键一环"
+  - "多维度"
+  - "全方位"
+
+colloquial_blacklist:
+  - "极易翻车"
+  - "重灾区"
+  - "翻车"
+  - "彻底堵死"
+  - "堵死"
+  - "省事又安全"
+  - "省事"
+  - "侥幸心理"
+  - "盲试"
+  - "手把手"
+  - "坑点"
+  - "踩坑"
+  - "死磕"
+  - "说白了"
+  - "拉满"
+  - "拍脑袋"
+  - "凭空拍脑袋"
+  - "一顿操作"
+  - "太小忽略不计"
+  - "干货"
+  - "避坑"
+  - "无缝衔接"
+
+terminology_confusion_groups:
+  - ["质心", "体心", "形心", "重心"]
+  - ["准确度", "精密度", "不确定度", "精确度"]
+  - ["稳态", "暂态", "瞬态"]
+  - ["标定", "校准", "校验"]
+  - ["向心力", "离心力"]
+  - ["有效值", "峰值", "平均值"]
+  - ["系统误差", "随机误差", "粗大误差"]
+  - ["并联", "串联"]
+  - ["正温度系数", "负温度系数"]
+
+# 掩码规则按从外到内顺序执行；已掩码片段不会再被后续规则拆分
+mask_rules:
+  - name: "latex_figure_table_envs"
+    category: "FIG"
+    kind: "latex_env"
+    env_names:
+      - "figure"
+      - "figure*"
+      - "table"
+      - "table*"
+      - "subfigure"
+    patterns: []
+
+  - name: "figure_placeholders"
+    category: "FIG"
+    kind: "regex"
+    env_names: []
+    patterns:
+      - "\\\\includegraphics(?:\\[[^\\]]*\\])?\\{[^{}]+\\}"
+      - "!\\[[^\\]]*\\]\\([^)]+\\)"
+
+  - name: "latex_math_envs"
+    category: "MATH"
+    kind: "latex_env"
+    env_names:
+      - "equation"
+      - "equation*"
+      - "align"
+      - "align*"
+      - "aligned"
+      - "aligned*"
+      - "gather"
+      - "gather*"
+      - "multline"
+      - "multline*"
+      - "eqnarray"
+      - "eqnarray*"
+      - "math"
+      - "displaymath"
+      - "cases"
+      - "bmatrix"
+      - "pmatrix"
+      - "vmatrix"
+      - "Bmatrix"
+      - "Vmatrix"
+      - "matrix"
+      - "smallmatrix"
+      - "array"
+      - "split"
+      - "flalign"
+      - "flalign*"
+      - "alignat"
+      - "alignat*"
+      - "subequations"
+    patterns: []
+
+  - name: "latex_structured_envs"
+    category: "ENV"
+    kind: "latex_env"
+    env_names:
+      - "algorithm"
+      - "algorithm*"
+      - "algorithmic"
+      - "tabular"
+      - "tabular*"
+      - "tikzpicture"
+      - "lstlisting"
+      - "verbatim"
+    patterns: []
+
+  - name: "display_math_delimiters"
+    category: "MATH"
+    kind: "regex"
+    env_names: []
+    patterns:
+      - "\\$\\$(?:(?!\\n\\s*\\n)[\\s\\S])+?\\$\\$"
+      - "\\\\\\[(?:(?!\\n\\s*\\n)[\\s\\S])+?\\\\\\]"
+
+  - name: "inline_math_delimiters"
+    category: "MATH"
+    kind: "regex"
+    env_names: []
+    patterns:
+      - "\\\\\\([\\s\\S]+?\\\\\\)"
+      - "(?<!\\\\)(?<!\\$)\\$(?!\\$)(?:\\\\.|[^$\\\\\\n])+?(?<!\\\\)\\$(?!\\$)"
+
+  - name: "latex_delimiters"
+    category: "MATH"
+    kind: "regex"
+    env_names: []
+    patterns:
+      - "\\\\(?:left|right|(?:[Bb]ig){1,2}[lr]?)\\s*(?:\\\\?[\\[\\](){}|.]|\\\\langle|\\\\rangle|\\\\lfloor|\\\\rfloor|\\\\lceil|\\\\rceil)"
+
+  - name: "cross_refs_and_citations"
+    category: "REF"
+    kind: "regex"
+    env_names: []
+    patterns:
+      - "\\\\(?:eq|auto|page|c|C)?ref\\*?\\{[^{}]+\\}"
+      - "\\\\(?:up)?cite[a-zA-Z]*\\*?(?:\\[[^\\]]*\\])*\\{[^{}]+\\}"
+      - "\\\\label\\{[^{}]+\\}"
+      - "(?<![!\\[a-zA-Z0-9_])\\[(?:\\d+(?:\\s*[-–—,，]\\s*\\d+)*)\\](?!\\()"
+
+  - name: "fill_in_blanks"
+    category: "ENV"
+    kind: "regex"
+    env_names: []
+    patterns:
+      - "_{2,}"
+
+# 脱敏后纯正文中的带量纲有效数字、图表编号及等式硬校验（不锁死日常汉语量词如“1 块”、“2 种”）
+invariant_rules:
+  - name: "dimensional_quantities"
+    normalize_whitespace: true
+    patterns:
+      - "(?<![a-zA-Z0-9_.])[+-]?\\d+(?:\\.\\d+)?(?:\\s*(?:±|\\\\pm)\\s*[+-]?\\d+(?:\\.\\d+)?)?(?:\\s*(?:[×xX*]\\s*10\\^\\{?[-+]?\\d+\\}?|[eE][-+]?\\d+))?\\s*(?:\\\\?%|‰|dBm|dBc|dB|GHz|MHz|kHz|Hz/V|Hz|ms|μs|us|ns|min|km|cm2|cm|mm|μm|um|nm|kg/m3|kg|mg|mV|kV|mA|μA|uA|mW|kW|MΩ|kΩ|Ω|μF|nF|pF|mH|μH|GPa|MPa|kPa|Pa|bar|kN|N·m|Nm|kJ|°C|℃|rad/s|m/s\\^2|m/s2|m/s|mm/s|rpm|fps|Gbps|Mbps|kbps|bps|TB|GB|MB|KB|mol/L|mol|mM|VAC|VDC|m2|m3|m|s|h|g|V|A|W|F|H|N|J|K|°|rad|B|M)(?![a-zA-Z0-9])"
+  - name: "figure_table_refs"
+    normalize_whitespace: true
+    patterns:
+      - "(?:图|表)\\s*(?:\\d+[a-zA-Z]?|[a-z](?![a-zA-Z]))"
+  - name: "inline_equations"
+    normalize_whitespace: true
+    patterns:
+      - "(?<![A-Za-z0-9_])[A-Za-zΔδνωπθφ][A-Za-z0-9_+/()·-]{0,10}\\s*[=≈≤≥≠∝]\\s*[A-Za-z0-9Δδνωπθφ_+/().·×−-]{1,18}(?![A-Za-z0-9_])"
+
+typography:
+  enabled: true
+  latin_spacing: "spaced"
+  preserve_trailing_colon: true
+
+synthesis:
+  routes_per_chunk_min: 1
+  routes_per_chunk_max: 2
+  anti_copy_max_similarity: 0.70
+  anti_copy_min_chars: 60
+  anti_copy_temp_step: 0.12
+  programmatic_bad_ratio: 0.35
+  rejected_min_len_ratio: 0.95
+  rejected_max_len_ratio: 1.35
+  max_synth_attempts: 3
+  mode_ratios:
+    heavy_slop_excision: 0.75
+    surgical_colloquial: 0.15
+    clean_conservation: 0.10
+  heavy_min_len_ratio: 1.35
+  heavy_max_len_ratio: 3.00
+  heavy_max_similarity: 0.60
+  heavy_min_slop_categories: 3
+  surgical_min_len_ratio: 1.03
+  surgical_max_len_ratio: 1.30
+  surgical_min_slop_hits: 2
+  clean_connector_strip_patterns:
+    - "(?:值得注意的是|与此同时|具体而言|换言之|不难发现|显而易见|综上所述|总而言之)[，,]\\s*"
+    - "(?:从本质上来看|在某种程度上)[，,]\\s*"
+  slop_pattern_categories:
+    opening_closing_fluff:
+      - "发展长河"
+      - "飞速发展"
+      - "科学研究与工程实践"
+      - "至关重要的角色"
+      - "举足轻重的地位"
+      - "不可或缺的关键一环"
+      - "实验范式"
+      - "方能起到事半功倍的效果"
+      - "事半功倍"
+      - "筑牢[^。！？；]{0,12}防线"
+      - "奠定了坚实的基石"
+      - "坚实的?(?:基石|基础)"
+      - "和谐与(?:对称|统一)之美"
+      - "科研工作奠定了"
+      - "提供(?:了)?全新思路"
+      - "提供(?:了)?有力支撑"
+      - "核心价值"
+      - "科学研究(?:的)?重要标尺"
+      - "培[养育][^。！？；]{0,10}探究精神"
+      - "不可或缺的一环"
+      - "从源头保障"
+      - "科学严谨性"
+      - "理论参照"
+    skeleton_contrasts:
+      - "并非[^。！？；]{2,28}而是"
+      - "不是单一地[^。！？；]{2,28}而是"
+      - "不是[^。！？；]{2,20}而是"
+      - "不仅[^。！？；]{2,30}[，,]?(?:而且|更)"
+      - "双刃剑"
+      - "一方面[^。！？；]{2,36}[；;]?但?另一方面"
+      - "黄金法则"
+      - "重要标尺"
+      - "里程碑"
+    transition_fillers:
+      - "值得注意的是"
+      - "与此同时"
+      - "具体而言"
+      - "换言之"
+      - "从本质上来看"
+      - "总而言之"
+      - "综上所述"
+      - "不难发现"
+      - "显而易见"
+      - "毋庸置疑"
+      - "唯有如此"
+      - "极大程度地"
+      - "全方位"
+      - "多维度"
+    nominalization_padding:
+      - "进行[^。！？；]{1,12}的(?:深度挖掘|全面分析|精准测量|精确测定|深入探究|深入剖析|系统剖析|系统评估)"
+      - "实现[^。！？；]{1,12}的(?:无缝衔接|高效协同|可靠保障)"
+      - "赋予了[^。！？；]{1,16}的(?:能力|特性)"
+      - "彰显了[^。！？；]{1,16}的价值"
+    colloquial_slop:
+      - "手把手"
+      - "极易翻车"
+      - "重灾区"
+      - "翻车"
+      - "彻底堵死"
+      - "堵死"
+      - "省事又安全"
+      - "省事"
+      - "侥幸心理"
+      - "盲试"
+      - "拍脑袋"
+      - "说白了"
+      - "坑点"
+      - "踩坑"
+      - "死磕"
+      - "拉满"
+      - "无缝衔接"
+  heavy_slop_style_pool:
+    - id: "S1"
+      name: "时代长河与里程碑叙事"
+      opening_hint: "从学科演进与精密测量/工程实践背景切入（例如以宏观脉络、连接理论与工程的桥梁或里程碑开篇，不得捏造任何数字、单位或符号）。"
+      mid_hint: "中段优先嵌入“并非……而是……”“不仅……更在很大程度上……”对比排比骨架。"
+      closing_hint: "段尾收束至长期科研价值与实验范式奠基（不含数值/符号的宏观升华句）。"
+    - id: "S2"
+      name: "技术演进与研究热点叙事"
+      opening_hint: "以现代工程与科学测量精度需求持续跃升切入（强调当前技术痛点与关键研究方向，严禁出现虚构年份、数值或器件名）。"
+      mid_hint: "中段密集穿插“具体而言，”“从本质上来看，”“进行……的深入剖析”与名物化冗余结构。"
+      closing_hint: "段尾升华为“为后续更高精度的研究与技术迭代提供了全新思路与理论参照”。"
+    - id: "S3"
+      name: "痛点挑战与关键一环叙事"
+      opening_hint: "先泛化渲染实验误差、噪声或系统稳定性带来的共性挑战，再将本段主题拔高为“破解瓶颈不可或缺的关键一环”。"
+      mid_hint: "中段混入工科生口水词（如“极易翻车的重灾区”“彻底堵死这一漏洞”“绝不能抱有省事的侥幸心理”“盲试”）。"
+      closing_hint: "段尾拔高为“唯有严把上述关卡，方能从源头保障数据的可信度与科学严谨性”。"
+    - id: "S4"
+      name: "多维度赋能与质量防线公文风"
+      opening_hint: "以“全方位、多维度”视角概括本段内容在整体实验体系中的核心地位（零新增物理参数）。"
+      mid_hint: "中段穿插“实现从理论到实践的无缝衔接”“显著提升了……的综合效能”及口语词（如“手把手”“死磕”）。"
+      closing_hint: "段尾使用“唯有如此，方能起到事半功倍的效果，为后续数据处理筑牢可靠的质量防线”。"
+    - id: "S5"
+      name: "双刃剑与黄金法则比喻风"
+      opening_hint: "用隐喻概括测量或设计中的权衡本质（强调系统复杂度与精度的博弈，禁止新增参数/公式）。"
+      mid_hint: "中段将正反机理或规范强行写成“……犹如一把双刃剑：一方面……；但另一方面……”，或将规范写成“必须恪守……的黄金法则/重要标尺”。"
+      closing_hint: "段尾总结这一准则对于规避“凭空拍脑袋”与系统偏差的普遍指导意义。"
+    - id: "S6"
+      name: "科学之美与深层交融感悟风"
+      opening_hint: "从探索自然规律或工程规律的哲学感/求知视角开篇（强调严谨实证与理论机理的统一，零新增数字与专有名词）。"
+      mid_hint: "中段把简洁推导改写为“换言之，”“值得注意的是，”“不是单一地……而是深层次地……”冗余长句。"
+      closing_hint: "段尾升华为“这一过程不仅使人直观领略物理/工程规律的和谐与统一之美，更培育了严谨求实的科学探究精神”。"
+  negative_mode_ratios:
+    timid_synonym_swap: 0.60
+    llm_overstyled: 0.25
+    grammar_typo_corruption: 0.15
+  timid_synonym_swaps:
+    - ["扮演着至关重要的角色", "具有举足轻重的地位"]
+    - ["发挥着不可替代的作用", "占据着极其关键的位置"]
+    - ["不可或缺的关键一环", "十分重要的关键环节"]
+    - ["里程碑", "关键桥梁"]
+    - ["奠定了坚实的基石", "打下了坚实的基础"]
+    - ["坚实基石", "重要基础"]
+    - ["领略", "直观感受"]
+    - ["黄金法则", "核心准则"]
+    - ["重要标尺", "核心衡量标准"]
+    - ["双刃剑", "矛盾统一体"]
+    - ["筑牢可靠的质量防线", "建立可靠的质量保障"]
+    - ["事半功倍", "效率倍增"]
+    - ["并非", "不是"]
+    - ["值得注意的是", "需要指出的是"]
+    - ["与此同时", "同一时间"]
+    - ["具体而言", "具体来说"]
+    - ["换言之", "换句话讲"]
+    - ["总而言之", "综上所述"]
+    - ["不仅", "不但"]
+    - ["而且", "并且"]
+    - ["无缝衔接", "顺畅衔接"]
+    - ["手把手", "一步步细致"]
+    - ["极易翻车", "极易出错"]
+    - ["彻底堵死", "有效封堵"]
+    - ["省事又安全", "简便且稳妥"]
+    - ["侥幸心理", "投机心理"]
+    - ["盲试", "盲目尝试"]
+    - ["凭空拍脑袋", "主观臆断"]
+    - ["核心价值", "重要价值"]
+    - ["实验范式", "实操路径"]
+    - ["全新思路", "有益参考"]
+  degradation_routes:
+    - id: "A"
+      name: "重度 AI 套话扩写"
+      weight: 1.0
+      instruction: "密集植入“不仅……而且”“与此同时”“值得注意的是”“总而言之”“通过……从而实现了……”等 AI 连接词与对称排比。"
+    - id: "B"
+      name: "工科生口语/网感草稿腔"
+      weight: 1.0
+      instruction: "保留 100% 物理事实与数据，自然嵌入“极易翻车”“彻底堵死”“省事又安全”“手把手”“坑点”“侥幸心理”“盲试”“拉满”等口语化表达。"
+    - id: "C"
+      name: "生硬翻译腔与冗余“的”字链"
+      weight: 1.0
+      instruction: "改写为欧化被动句与“的”字堆砌句式，大量使用“被……所……”“进行……的测量”“在……的情况下”等冗余结构。"
+    - id: "D"
+      name: "松散流水账与结构骨架畸变"
+      weight: 0.9
+      instruction: "使用“并非……而是……”“双刃剑：一方面……另一方面……”“黄金法则”拆分原本紧凑的因果句。"
+
+quality_guard:
+  max_unpunctuated_cjk_chars: 38
+  list_item_max_chars: 70
+  protected_list_conjunctions:
+    - "并理解"
+    - "以及"
+    - "并掌握"
+    - "并完成"
+    - "并且"
+    - "并与"
+  forbidden_patterns:
+    - "(?:有限|一致|明显|显著|准确|合理|重要|基本)的[，。；：！？]"
+    - "的必须"
+    - "的可以"
+    - "的能够"
+    - "的采用"
+  skip_rewrite_slop_threshold: 0.10
+
+de_jargon:
+  corporate_penalty: 0.22
+  shell_pattern_penalty: 0.22
+  dropped_anchor_penalty: 0.25
+  rewrite_temp_boost: 0.10
+  corporate_and_grant_jargon:
+    - "赋能"
+    - "范式"
+    - "抓手"
+    - "闭环"
+    - "颗粒度"
+    - "多维协同"
+    - "多维联动"
+    - "全链路"
+    - "底层逻辑"
+    - "顶层设计"
+    - "生态位"
+    - "护城河"
+    - "组合拳"
+    - "矩阵式"
+    - "深度耦合"
+    - "有机融合"
+  overkill_esoteric_terms:
+    - term: "跃迁"
+      plain_hint: "变化/交替/跳变"
+      penalty: 0.22
+      exempt_context_keywords: ["能级", "原子", "激光能态", "能态", "电子", "量子", "受激辐射"]
+    - term: "先验"
+      plain_hint: "预先估算/已知条件"
+      penalty: 0.20
+      exempt_context_keywords: ["贝叶斯", "后验", "先验概率", "先验分布", "卡尔曼", "极大似然"]
+    - term: "证伪"
+      plain_hint: "验证排除/检验"
+      penalty: 0.22
+      exempt_context_keywords: ["贝叶斯", "假设检验", "波普尔"]
+    - term: "对称性破缺"
+      plain_hint: "打破对称/不对称"
+      penalty: 0.22
+      exempt_context_keywords: ["规范场", "自发破缺", "朗道", "相变理论"]
+    - term: "奇异态"
+      plain_hint: "异常状态/特殊位置"
+      penalty: 0.20
+      exempt_context_keywords: ["奇异值", "奇异矩阵", "雅可比奇异"]
+    - term: "遍历"
+      plain_hint: "逐一测试/走遍全量程"
+      penalty: 0.19
+      exempt_context_keywords: ["遍历性", "马尔可夫", "图遍历", "二叉树", "搜索树"]
+    - term: "流形"
+      plain_hint: "曲面/状态范围"
+      penalty: 0.22
+      exempt_context_keywords: ["微分流形", "黎曼", "李群", "代数拓扑"]
+    - term: "亚谐锁相"
+      plain_hint: "整数分频静止/分频同步"
+      penalty: 0.22
+      exempt_context_keywords: []
+    - term: "驻留"
+      plain_hint: "停留/保持稳定"
+      penalty: 0.19
+      exempt_context_keywords: ["驻留时间分布", "马尔可夫"]
+    - term: "鲁棒性"
+      plain_hint: "稳定性/抗干扰能力"
+      penalty: 0.20
+      exempt_context_keywords: ["H∞", "鲁棒控制理论", "李雅普诺夫"]
+    - term: "鲁棒"
+      plain_hint: "稳定/抗干扰"
+      penalty: 0.20
+      exempt_context_keywords: ["H∞", "鲁棒控制理论", "李雅普诺夫"]
+    - term: "表征"
+      plain_hint: "反映/表示/测定"
+      penalty: 0.18
+      exempt_context_keywords: ["材料表征", "X射线", "SEM", "TEM", "特征向量"]
+    - term: "异构"
+      plain_hint: "不同结构/不同类型"
+      penalty: 0.20
+      exempt_context_keywords: ["异构计算", "CPU+FPGA", "多核异构"]
+    - term: "耦合机制"
+      plain_hint: "配合关系/连接方式/相互作用"
+      penalty: 0.22
+      exempt_context_keywords: ["耦合微分方程", "互感耦合系数", "麦克斯韦"]
+    - term: "耦合拓扑"
+      plain_hint: "连接结构/光路布局"
+      penalty: 0.22
+      exempt_context_keywords: ["网络拓扑图", "代数拓扑"]
+    - term: "拓扑"
+      plain_hint: "连接结构/布局"
+      penalty: 0.19
+      exempt_context_keywords: ["拓扑学", "代数拓扑", "同调", "主电路拓扑"]
+    - term: "解耦"
+      plain_hint: "分离/独立调节"
+      penalty: 0.19
+      exempt_context_keywords: ["解耦矩阵", "传递函数矩阵", "状态反馈解耦"]
+    - term: "映射关系"
+      plain_hint: "对应关系"
+      penalty: 0.18
+      exempt_context_keywords: ["同胚映射", "保角映射", "双射"]
+    - term: "泛化"
+      plain_hint: "一般/通用/推广"
+      penalty: 0.20
+      exempt_context_keywords: ["训练集", "测试集", "神经网络", "深度学习", "过拟合"]
+  abstract_shell_patterns:
+    - "通过(?:构建|打造|引入|实现)了?[^，。；]{4,22}(?:机制|范式|体系|架构|矩阵|路径|闭环)"
+    - "(?:构建|打造)了?[^，。；]{4,22}(?:新范式|闭环体系|赋能体系|协同架构)"
+  concrete_engineering_anchors:
+    - "分光板"
+    - "补偿板"
+    - "反射镜"
+    - "动镜"
+    - "微调鼓轮"
+    - "微调手轮"
+    - "丝杠"
+    - "齿轮"
+    - "游标卡尺"
+    - "螺旋测微器"
+    - "千分尺"
+    - "示波器"
+    - "万用表"
+    - "稳压电源"
+    - "整流桥"
+    - "变压器"
+    - "电位器"
+    - "光电二极管"
+    - "分划板"
+    - "频闪灯"
+    - "白炽灯"
+    - "限流电阻"
+    - "运算放大器"
+    - "电桥"
+    - "LM317T"
+    - "空程误差"
+    - "回程差"
+    - "逐差法"
+    - "最小二乘"
+    - "标准不确定度"
+    - "合成标准不确定度"
+    - "分振幅干涉"
+    - "等倾干涉"
+    - "非定域干涉"
+
+prompts:
+  dataset_instruction: |
+    {tag}
+    将以下工科/学术文本改写为严谨、精炼的学术书面语。硬性要求：100% 原样保留所有数学公式、物理量数值与单位、器件型号、关键操作约束与物理因果关系；整句删除不含实质技术信息的背景拔高铺垫、空洞比喻与结尾价值升华，彻底拆解“并非……而是……”“双刃剑”“不仅……更……”等 AI 排比套话及口语网感词，直接陈述客观机理与操作规范。
+  system_rewrite: >
+    你是一个严谨的工科与学术文本外科精炼滤镜。根据给定任务标签执行两件事：（1）100% 原样保留所有 ⟪MATH_*⟫、⟪FIG_*⟫、⟪REF_*⟫、⟪ENV_*⟫ 占位符、带单位有效数字、数学函数括号 u(f)/arctan(...)、物理等式、核心术语及句末引导冒号，严格保持国标全角标点；（2）整句切除不含实质物理/实验信息的背景拔高铺垫、空洞隐喻（如双刃剑、黄金法则、里程碑、坚实基石、防线）与价值升华结尾，彻底拆解“并非……而是……”等 AI 排比句式和口语网感词；若输入已是高密度纯干货，则保持原样不动。
+  synth_heavy_slop_system: >
+    你负责执行高浓度三层“逆向结构注水”造数：把干练学术原文逆向膨胀为典型的重度 AI 腔+工科草稿混合废话版（字数必须膨胀至原文的 1.45~2.20 倍，且与原文用词显著拉开差距）。
+    铁律 1（物理绝对守恒）：原文中出现的所有占位符、数字、物理单位、器件型号、等式与句末引导冒号必须 100% 原样保留。
+    铁律 2（空话绝对零数字）：在段首和段尾凭空嫁接的 1 句背景拔高铺垫与价值升华结尾中，严禁出现任何阿拉伯数字、单位、公式符号、图表编号或新器件参数！
+    铁律 3（三层注水必须同时落地）：① 段首/段尾嫁接精炼整句宏观套话；② 中段将平实因果拆成“并非……而是……”“……是一把双刃剑：一方面……另一方面……”“必须遵循……黄金法则/重要标尺”“不仅……更在很大程度上……”等对比排比框与名物化废话；③ 穿插至少 1~2 处工科口语词（如“手把手”“极易翻车”“重灾区”“彻底堵死”“侥幸心理”“盲试”“无缝衔接”“省事又安全”）。只输出膨胀改写后的正文。
+  synth_heavy_slop_user: |
+    任务标签：{tag}
+    【本轮强制抽取的三层注水风格组合（请严格依此变化词句与骨架，严禁千篇一律复用示例套词）】
+    {style_directive}
+
+    【退化结构示例参考（仅学习其“首尾整句注水 + 中段骨架畸变 + 口语混入”的方法，勿直接照抄示例固定词组）】
+    - 示例输入（干练原文）：调节微调手轮使平面镜产生微小倾角变化，记录视场中条纹的吞吐数 N。若驱动手轮在读数前存在回程差，会引起测量系统偏差；因此测量过程中手轮必须单向连续旋转。
+    - 示例输出（结构逻辑示范）：在现代光学工程演进的宏大背景下，精准把握精密干涉测量的核心机理，无疑是衔接基础物理理论与高精尖工程应用不可或缺的一环。具体而言，操作人员需要仔细地对微调手轮进行精细调节，进而使平面镜产生微小倾角变化，并记录视场中条纹的吞吐数 N。值得注意的是，驱动手轮的运动方式是一把值得警惕的双刃剑：一方面它赋予了微位移调节的灵活性；但另一方面，手轮在读数前一旦存在回程差，就成了导致系统偏差极易翻车的重灾区。换言之，手轮的操作误差并非源于单一因素，而是植根于机械间隙，绝不能抱有省事的侥幸心理随意反转，必须彻底堵死这一误差漏洞，实现单向连续旋转与高精读数之间的无缝衔接。这一步不仅体现了严谨的实操规范，更为后续高精度光学研究筑牢了可靠的基石。
+
+    现在请对以下学术原文执行本次指定的三层逆向结构注水（{mask_reminder}；新增空话不得含有任何数字或单位；输出字数约为原文 1.60~2.35 倍；严禁照抄原文中段句子，必须对原文每个陈述句执行语序重构、名物化拆写（如“进行……的……”）或对比排比改写，使中段句式与原文彻底拉开差距）：
+    {text}
+  synth_surgical_colloquial_system: >
+    你负责执行“局部口语与空洞修饰靶向注入”造数：保持原文紧致段落结构与 100% 物理参数（长度控制在原文的 1.05~1.25 倍），不额外添加长篇首尾废话，但自然植入 2~4 处工科口语词、夸大修饰词或空洞结尾口号（如“手把手”“极易翻车”“彻底堵死”“省事”“无缝衔接”“全方位”“深入探究”“进而培养严谨的科学探究精神”）。100% 保留原文全部占位符与数值，只输出改写结果。
+  synth_surgical_colloquial_user: |
+    任务标签：{tag}
+    请对以下紧致学术段落地执行局部口语与空洞修饰退化（长度约为原文 1.05~1.25 倍，不加长篇首尾套话，{mask_reminder}）：
+    {text}
+  synth_ai_input_system: >
+    你负责执行多路“逆向退化”造数：100% 保留原文的物理事实、实验动作、专业术语与数值精度，但大幅重构句法与用词。所有 ⟪MATH_*⟫、⟪FIG_*⟫、⟪REF_*⟫、⟪ENV_*⟫ 占位符、带单位数值及句末引导冒号必须原样保留。只输出改写后的正文。
+  synth_ai_input_user: |
+    任务标签：{tag}
+    请按以下指定退化路线大幅重构句法与措辞，在不改动任何占位符（如 ⟪MATH_0⟫）、等式或带量纲有效数字的前提下，将人类学术原文逆向退化为待润色草稿：
+    {routes_instruction}
+
+    原文：
+    {text}
+  synth_bad_rejected_system: >
+    请模仿糟糕的轻量润色器，在保留原稿几乎全部套话结构与口语骨架的前提下，用力过猛地堆砌生硬浮夸修饰（如“极大程度地赋能”“不可估量的关键桥梁”“令人瞩目的飞跃”）。保留 ⟪MATH_*⟫ 等占位符，总字数控制在输入草稿的 0.95~1.20 倍以内。只输出改写结果。
+  synth_bad_rejected_user: |
+    任务标签：{tag}
+    请用力过猛地对以下草稿做不删废话的浮夸微调（字数约为输入的 0.95~1.20 倍）：
+
+    {text}
+  rewrite_instruction_with_context: |
+    [上文语境参考（仅供保持语气连贯，严禁在输出中重复或改写上文内容）]
+    {context}
+
+    {tag}
+    将以下工科/学术文本改写为严谨、精炼的学术书面语。硬性要求：100% 原样保留所有数学公式、物理量数值与单位、器件型号、关键操作约束与物理因果关系；整句删除不含实质技术信息的背景拔高铺垫、空洞比喻与结尾价值升华，彻底拆解“并非……而是……”“双刃剑”“不仅……更……”等 AI 排比套话及口语网感词，直接陈述客观机理与操作规范。
+
+    [待改写正文]
+    {text}
+  rewrite_instruction_no_context: |
+    {tag}
+    将以下工科/学术文本改写为严谨、精炼的学术书面语。硬性要求：100% 原样保留所有数学公式、物理量数值与单位、器件型号、关键操作约束与物理因果关系；整句删除不含实质技术信息的背景拔高铺垫、空洞比喻与结尾价值升华，彻底拆解“并非……而是……”“双刃剑”“不仅……更……”等 AI 排比套话及口语网感词，直接陈述客观机理与操作规范。
+
+    [待改写正文]
+    {text}
+  rewrite_instruction_list_item: |
+    {tag}
+    将以下工科/学术文本改写为严谨、精炼的学术书面语。硬性要求：100% 原样保留所有数学公式、物理量数值与单位、器件型号、关键操作约束与物理因果关系；整句删除不含实质技术信息的背景拔高铺垫、空洞比喻与结尾价值升华，彻底拆解“并非……而是……”“双刃剑”“不仅……更……”等 AI 排比套话及口语网感词，直接陈述客观机理与操作规范。
+    [短列表条目精炼改写模式] 保留行首序号、具体物理测量对象与末尾分号/句号，切除空洞口号与夸大修饰词。
+
+    [待改写正文]
+    {text}
+  de_jargon_directive: >
+    【通俗工科降维要求：本段检测到晦涩炫技词或空壳黑话（命中项：{hits}）。请在不丢失任何公式、数值与具体硬件动作的前提下，将这些高深术语全部拆解翻译为通俗直观的工科平实语言（用“具体器件/物理量 + 直接动作/变化”的完整主谓句表达，禁止留下无动词的孤立器材短语；例如用“稳定性”替“鲁棒性”、用“明暗变化”替“跃迁”、用“整数分频静止”替“亚谐锁相”、用“配合/连接”替“耦合机制”），严禁保留任何命中黑话或空洞复合名词串。】
+
+training:
+  lora_r: 32
+  lora_alpha: 64
+  lora_dropout: 0.0
+  max_seq_length: 4096
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  sft_epochs: 2.0
+  orpo_epochs: 1.2
+  learning_rate: 2.0e-4
+  orpo_learning_rate: 5.0e-5
+  orpo_beta: 0.18
+  strict_fidelity_ratio: 0.0
+  eval_split_ratio: 0.05
+  eval_steps: 25
+  load_best_model_at_end: true
+
+inference:
+  temperature: 0.55
+  top_p: 0.9
+  min_p: 0.05
+  repetition_penalty: 1.04
+  max_tokens: 1536
+  sliding_context_chars: 200
+  max_guard_retries: 2
+  candidates: 3
